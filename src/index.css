@@ -1,0 +1,217 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer utilities {
+  .animate-fadeInUp {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  
+  .delay-200 {
+    animation-delay: 0.2s;
+  }
+  
+  .delay-300 {
+    animation-delay: 0.3s;
+  }
+  
+  .delay-400 {
+    animation-delay: 0.4s;
+  }
+  
+  .delay-500 {
+    animation-delay: 0.5s;
+  }
+  
+  .delay-1000 {
+    animation-delay: 1s;
+  }
+
+  .animate-slideInLeft {
+    animation: slideInLeft 0.8s ease-out forwards;
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+
+  .animate-slideInRight {
+    animation: slideInRight 0.8s ease-out forwards;
+    opacity: 0;
+    transform: translateX(50px);
+  }
+
+  .animate-scaleIn {
+    animation: scaleIn 0.6s ease-out forwards;
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  /* Hide Replit development banner */
+  .replit-banner,
+  [data-replit-banner],
+  iframe[src*="replit.com"],
+  div[style*="replit"],
+  .replit-dev-banner {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  /* Hide any top banner-like elements that might be injected */
+  body > div:first-child:not([id]):not([class]):not([data-component]) {
+    display: none !important;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Mobile Responsive Styles */
+@media (max-width: 768px) {
+  /* Fix mobile navigation menu background and positioning */
+  header.fixed {
+    background-color: #ffffff !important;
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(229, 231, 235, 0.3);
+  }
+  
+  /* Ensure mobile menu has solid background and proper layering */
+  .md\\:hidden.mt-4.pb-4 {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100vh !important;
+    background-color: #ffffff !important;
+    z-index: 1000 !important;
+    padding-top: 6rem !important;
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
+    margin-top: 0 !important;
+  }
+  
+  /* Style the mobile menu links container */
+  .md\\:hidden.mt-4.pb-4 .flex.flex-col.space-y-4 {
+    padding-top: 2rem;
+  }
+  
+  /* Enhance mobile menu link styling */
+  .md\\:hidden.mt-4.pb-4 a {
+    font-size: 1.125rem !important;
+    padding: 0.75rem 0 !important;
+    border-bottom: 1px solid rgba(229, 231, 235, 0.3);
+  }
+
+  /* Fix header overlap - add top padding to main content */
+  #home {
+    padding-top: 80px;
+  }
+  
+  /* Stack the main content - change grid to single column */
+  .grid.lg\\:grid-cols-2 {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  /* Adjust heading font sizes for mobile */
+  .text-5xl.md\\:text-6xl {
+    font-size: 2.5rem !important;
+  }
+  
+  .text-4xl.md\\:text-5xl {
+    font-size: 2rem !important;
+  }
+  
+  /* Center and adjust profile picture */
+  .w-80.h-80.lg\\:w-96.lg\\:h-96 {
+    width: 16rem;
+    height: 16rem;
+    margin-top: 30px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  /* Center the profile picture container */
+  .flex.justify-center.lg\\:justify-end {
+    justify-content: center !important;
+    margin-top: 30px;
+  }
+  
+  /* Ensure buttons stack properly on very small screens */
+  .flex.flex-col.sm\\:flex-row {
+    flex-direction: column;
+  }
+  
+  /* Reduce container padding on mobile */
+  .container.mx-auto.px-6 {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
